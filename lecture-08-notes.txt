@@ -1,0 +1,74 @@
+ЛЕКЦИЯ 08 — МОНИТОРИНГ, ЛОГИРОВАНИЕ И БЕЗОПАСНОСТЬ
+=====================================================
+
+ТРИ СТОЛПА НАБЛЮДАЕМОСТИ
+  Metrics — числа во времени (Prometheus, Grafana)
+  Logs    — текстовые события (ELK, Loki, CloudWatch)
+  Traces  — путь запроса по сервисам (Jaeger, Tempo)
+
+КЛЮЧЕВЫЕ МЕТРИКИ (USE / RED)
+  USE (ресурсы):
+    Utilization — загрузка CPU/памяти/диска
+    Saturation  — очередь, ожидание
+    Errors      — ошибки на уровне ресурса
+  RED (сервисы):
+    Rate     — запросов/сек
+    Errors   — % ошибок
+    Duration — latency (p50, p95, p99)
+
+PROMETHEUS + GRAFANA
+  Prometheus  — pull-модель: сам забирает /metrics
+  Grafana     — визуализация и дашборды
+  Alertmanager — маршрутизация и группировка алертов
+
+PROMQL — ЧАСТЫЕ ЗАПРОСЫ
+  rate(http_requests_total[5m])
+  histogram_quantile(0.95,
+    rate(http_request_duration_seconds_bucket[5m]))
+  sum(rate(http_requests_total{status=~"5.."}[5m]))
+    / sum(rate(http_requests_total[5m]))
+  topk(5, sum by (pod) (
+    rate(container_cpu_usage_seconds_total[5m])))
+
+ПРАВИЛА АЛЕРТОВ
+  - Алертить симптомы, не причины
+  - Использовать "for: 5m" для антидребезга
+  - Severity: critical / warning / info
+  - Не больше 5-10 активных алертов на команду
+  - Runbook в описании алерта — что делать
+
+ЛОГИ
+  - Структурированный формат (JSON), не "print(hello)"
+  - Уровни: DEBUG, INFO, WARN, ERROR, FATAL
+  - Correlation ID для трейсинга по сервисам
+  - Не логировать секреты, токены, PII
+  - Ротация логов (logrotate), retention policy
+
+БЕЗОПАСНОСТЬ — ЧЕК-ЛИСТ
+  [ ] Секреты — в Vault / Secrets Manager, не в Git
+  [ ] Принцип наименьших привилегий (RBAC)
+  [ ] Контейнеры — не root (USER node)
+  [ ] Read-only root filesystem где возможно
+  [ ] Сканирование образов (Trivy, Snyk)
+  [ ] Dependabot/Renovate для зависимостей
+  [ ] SSO + MFA для доступа к инфраструктуре
+  [ ] Network policies в K8s (нулевое доверие)
+  [ ] Аудит-логи включены
+  [ ] Бэкапы etcd и БД + тест восстановления
+  [ ] HTTPS везде (TLS-сертификаты)
+  [ ] Ограничение egress из кластера
+
+SLI / SLO / SLA
+  SLI — измеримый показатель (например, % успешных запросов)
+  SLO — цель (например, 99.9% за месяц)
+  SLA — контракт с клиентом с санкциями
+
+  Error budget = 100% - SLO.
+  Кончился бюджет — фичи заморожены, чиним надёжность.
+
+ЧТО ДАЛЬШЕ
+  1. Pet-проект: приложение + Docker + CI + K8s + мониторинг
+  2. Локальный кластер: kind / minikube / k3s
+  3. Сертификаты: CKA, AWS SA, Terraform Associate
+  4. Практика IaC: Terraform, Ansible
+  5. GitOps: ArgoCD / Flux

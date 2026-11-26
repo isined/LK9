@@ -1,0 +1,61 @@
+ЛЕКЦИЯ 04 — СЕТИ И ПРОТОКОЛЫ
+===============================
+
+МОДЕЛЬ TCP/IP
+  1. Application — HTTP, DNS, SSH, SMTP
+  2. Transport   — TCP, UDP (порты, надёжность)
+  3. Internet    — IP (адресация, маршрутизация)
+  4. Link        — Ethernet, Wi-Fi
+
+ПУТЬ ЗАПРОСА
+  1. DNS-резолвинг: домен → IP
+  2. TCP-хендшейк: SYN → SYN-ACK → ACK
+  3. HTTP-запрос:  GET / HTTP/1.1
+  4. HTTP-ответ:   200 OK + body
+  5. Рендер в браузере
+
+DNS
+  Иерархия: root → TLD (.io) → авторитативный → ответ
+  Команды:
+    dig api.devops-lab.io +short
+    nslookup 8.8.8.8
+    cat /etc/resolv.conf
+
+HTTP-МЕТОДЫ
+  GET     — чтение
+  POST    — создание (тело запроса)
+  PUT     — полное обновление
+  PATCH   — частичное обновление
+  DELETE  — удаление
+
+СТАТУС-КОДЫ
+  2xx — успех        (200 OK, 201 Created)
+  3xx — редирект     (301 Moved, 302 Found)
+  4xx — ошибка клиента (400, 401, 403, 404, 429)
+  5xx — ошибка сервера (500, 502, 503)
+
+ПОРТЫ
+  22   — SSH
+  80   — HTTP
+  443  — HTTPS
+  5432 — PostgreSQL
+  6379 — Redis
+  3000 — типичный dev-сервер фронта
+  9090 — Prometheus
+
+HTTPS И TLS
+  HTTPS = HTTP + TLS. Шифрует трафик.
+  Сертификаты (Let's Encrypt) — бесплатные.
+  Для DevOps: certbot renew, автопродление сертификатов.
+
+TCP vs UDP
+  TCP — надёжно, с подтверждениями, порядком.
+  UDP — быстро, без гарантий (DNS, видео, игры).
+
+ПОЛЕЗНЫЕ КОМАНДЫ
+  curl -I https://example.com       # заголовки ответа
+  curl -X POST -d '{"a":1}' url    # POST-запрос
+  ss -tulpn                         # открытые порты
+  netstat -tulpn                    # альтернатива
+  traceroute example.com            # маршрут до сервера
+  ping 8.8.8.8                      # доступность

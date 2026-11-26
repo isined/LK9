@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 02 · Linux для DevOps · DevOps Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span class="brand-text"><b>DEVOPS COURSE</b><span>Лекция 02</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="course.html">Программа</a>
+      <a class="nav-cta" href="lecture-03.html">Лекция 03 →</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← К программе</a>
+        <span class="eyebrow">Лекция 02 · 50 мин</span>
+        <h1>Linux для <span class="grad-text">DevOps</span></h1>
+        <p class="lead">Файловая система, права доступа, процессы, bash-скрипты и живой терминал в браузере. Всё, без чего не обходится ни один DevOps.</p>
+        <div class="lecture-progress"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+
+        <div class="materials">
+          <div class="material-card material-video">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/joHWowcfeBk"
+                title="Лекция 02 · Linux для DevOps"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-presentation"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <div class="material-caption">
+              <span><b>Что посмотреть:</b> основы Linux и терминала</span>
+              <span class="mono" style="color:var(--dim)">video-02 · ~15 мин</span>
+            </div>
+          </div>
+          <div class="material-card material-txt">
+            <div class="material-icon">📄</div>
+            <h3>Конспект лекции</h3>
+            <p>Шпаргалка по файловой системе, правам доступа, процессам и bash-шаблону скрипта.</p>
+            <div class="material-meta"><span>.txt</span><span>5 КБ</span><span>6 разделов</span></div>
+            <a class="btn btn-ghost" href="lecture-02-notes.txt" download="lecture-02-notes.txt">📥 Скачать конспект</a>
+          </div>
+        </div>
+
+        <h2>Зачем DevOps знать Linux</h2>
+        <p class="lead" style="margin:12px 0 18px">90% серверов в проде — Linux. Контейнеры, Kubernetes, CI-runner — всё это работает в Linux-окружении.</p>
+
+        <h2 style="margin-top:36px">Файловая система</h2>
+        <p class="lead" style="margin:12px 0 14px">В Linux всё — файл. Корень один — <code style="color:var(--acid)">/</code>. Основные директории:</p>
+        <div class="features-grid" style="margin-top:14px">
+          <div class="feature-card"><div class="feature-ico">📁</div><h3><code>/etc</code></h3><p>Конфиги системы и сервисов.</p></div>
+          <div class="feature-card"><div class="feature-ico">📁</div><h3><code>/var</code></h3><p>Логи (<code>/var/log</code>), кэши, базы данных.</p></div>
+          <div class="feature-card"><div class="feature-ico">📁</div><h3><code>/home</code></h3><p>Домашние директории. Здесь же <code>~/.ssh</code>.</p></div>
+          <div class="feature-card"><div class="feature-ico">📁</div><h3><code>/bin /sbin</code></h3><p>Системные и пользовательские бинарники.</p></div>
+          <div class="feature-card"><div class="feature-ico">📁</div><h3><code>/tmp</code></h3><p>Временные файлы. Очищается при перезагрузке.</p></div>
+          <div class="feature-card"><div class="feature-ico">📁</div><h3><code>/proc /sys</code></h3><p>Виртуальные ФС о процессах и ядре.</p></div>
+        </div>
+
+        <h2 style="margin-top:52px">Права доступа: rwx и chmod</h2>
+        <p class="lead" style="margin:12px 0 14px">r=4, w=2, x=1 — для user, group, others.</p>
+        <div class="terminal" style="margin:18px 0">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>chmod-examples.sh</span></div>
+          <pre style="padding:16px;font-family:var(--mono);font-size:.8rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0">chmod 755 deploy.sh        # rwxr-xr-x
+chmod 644 config.yml       # rw-r--r--
+chmod +x backup.sh         # добавить исполняемость
+sudo chown www-data:www-data /var/www</pre>
+        </div>
+
+        <h2 style="margin-top:44px">Практика: интерактивный терминал</h2>
+        <p class="lead" style="margin:12px 0 14px">Введите <code style="color:var(--acid)">help</code> чтобы увидеть команды: <code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>whoami</code>, <code>echo</code>, <code>cat</code>, <code>uname</code>, <code>clear</code>.</p>
+        <div class="terminal">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>devops@lab:~$</span></div>
+          <div class="term-body" id="termBody"></div>
+          <div class="term-input-row">
+            <span class="prompt">$</span>
+            <input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="Введите команду и нажмите Enter...">
+          </div>
+        </div>
+
+        <h2 style="margin-top:44px">Процессы</h2>
+        <div class="terminal" style="margin:18px 0">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>processes.sh</span></div>
+          <pre style="padding:16px;font-family:var(--mono);font-size:.8rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0">ps aux                       # список процессов
+top / htop                   # монитор ресурсов
+kill -9 1234                 # убить процесс
+systemctl restart nginx      # перезапуск сервиса
+journalctl -u nginx -f       # живой лог</pre>
+        </div>
+
+        <h2 style="margin-top:44px">Bash-скрипт</h2>
+        <div class="terminal">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>backup.sh</span></div>
+          <pre style="padding:16px;font-family:var(--mono);font-size:.8rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0">#!/bin/bash
+set -euo pipefail
+
+SRC="/var/www/app"
+DEST="/backups/app-$(date +%F).tar.gz"
+
+echo "==> Создаю бэкап $SRC"
+tar -czf "$DEST" "$SRC"
+echo "==> Готово: $DEST"</pre>
+        </div>
+
+        <div class="lesson-footer">
+          <div class="lesson-footer-progress"></div>
+          <button class="mark-read-btn" data-lecture="02" type="button">Отметить как прочитанную</button>
+          <div style="display:flex;gap:8px;margin-left:auto">
+            <a class="btn btn-ghost mini-btn" href="lecture-01.html">← 01</a>
+            <a class="btn btn-ghost mini-btn" href="lecture-03.html">03 · Git →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">DevOps Course</b></p><p style="margin-top:6px">Интерактивный курс по DevOps.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

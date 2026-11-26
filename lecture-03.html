@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 03 · Git и контроль версий · DevOps Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span class="brand-text"><b>DEVOPS COURSE</b><span>Лекция 03</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="course.html">Программа</a>
+      <a class="nav-cta" href="lecture-04.html">Лекция 04 →</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← К программе</a>
+        <span class="eyebrow">Лекция 03 · 45 мин</span>
+        <h1>Git и контроль <span class="grad-text">версий</span></h1>
+        <p class="lead">Коммиты, ветки, merge vs rebase, feature-branch workflow и живой git-граф прямо в браузере.</p>
+        <div class="lecture-progress"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+
+        <div class="materials">
+          <div class="material-card material-video">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/itBJ6PL9WIE"
+                title="Лекция 03 · Git и контроль версий"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-presentation"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <div class="material-caption">
+              <span><b>Что посмотреть:</b> основы Git за 15 минут</span>
+              <span class="mono" style="color:var(--dim)">video-03 · ~15 мин</span>
+            </div>
+          </div>
+          <div class="material-card material-txt">
+            <div class="material-icon">📄</div>
+            <h3>Конспект лекции</h3>
+            <p>Команды Git, merge vs rebase, feature-branch workflow, откат изменений и частые ошибки новичков.</p>
+            <div class="material-meta"><span>.txt</span><span>4 КБ</span><span>6 разделов</span></div>
+            <a class="btn btn-ghost" href="lecture-03-notes.txt" download="lecture-03-notes.txt">📥 Скачать конспект</a>
+          </div>
+        </div>
+
+        <h2>Что такое Git и зачем он нужен</h2>
+        <p class="lead" style="margin:12px 0 18px">Распределённая система контроля версий. Каждый разработчик хранит полную историю локально, обмен идёт через удалённый репозиторий.</p>
+        <div class="info-block"><b>Важно:</b> Git — не «облако для кода», а инструмент управления историей. Даже без интернета вы видите все коммиты.</div>
+
+        <h2 style="margin-top:44px">Три состояния файла</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">📝</div><h3>Modified</h3><p>Изменён, но не зафиксирован.</p></div>
+          <div class="feature-card"><div class="feature-ico">📦</div><h3>Staged</h3><p>Изменения в индексе (<code>git add</code>).</p></div>
+          <div class="feature-card"><div class="feature-ico">✅</div><h3>Committed</h3><p>Зафиксировано (<code>git commit</code>).</p></div>
+        </div>
+
+        <h2 style="margin-top:44px">Коммиты и ветки</h2>
+        <div class="terminal" style="margin:18px 0">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>git-basics.sh</span></div>
+          <pre style="padding:16px;font-family:var(--mono);font-size:.8rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0">git status
+git add .
+git commit -m "feat: add login"
+git log --oneline --graph
+git branch feature/login
+git checkout feature/login   # или git switch
+git merge feature/login</pre>
+        </div>
+
+        <h2 style="margin-top:44px">Merge vs Rebase</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card">
+            <div class="feature-ico">🔀</div><h3>Merge</h3>
+            <p>Сохраняет историю веток, создаёт merge-коммит. Безопасно в публичных ветках.</p>
+            <pre style="margin-top:10px;padding:10px;background:#05030a;border-radius:8px;font-size:.74rem;color:var(--acid);overflow:auto">git checkout main
+git merge feature</pre>
+          </div>
+          <div class="feature-card">
+            <div class="feature-ico">🧹</div><h3>Rebase</h3>
+            <p>Линейная история. <b>Нельзя</b> делать в публичных ветках!</p>
+            <pre style="margin-top:10px;padding:10px;background:#05030a;border-radius:8px;font-size:.74rem;color:var(--acid);overflow:auto">git checkout feature
+git rebase main</pre>
+          </div>
+        </div>
+
+        <h2 style="margin-top:44px">Практика: соберём git-граф</h2>
+        <p class="lead" style="margin:12px 0 14px">Делайте коммиты, создавайте ветку feature и сливайте её обратно. Смотрите, как меняется граф.</p>
+        <div class="git-graph" id="gitGraph"></div>
+        <div class="git-controls">
+          <button class="btn btn-ghost mini-btn" id="gitCommit" type="button">💾 git commit (main)</button>
+          <button class="btn btn-ghost mini-btn" id="gitBranch" type="button">🌿 git checkout -b feature</button>
+          <button class="btn btn-primary mini-btn" id="gitMerge" type="button">🔀 git merge feature → main</button>
+        </div>
+
+        <h3 style="margin-top:28px">Лог коммитов</h3>
+        <div id="gitLog" style="margin-top:10px;padding:14px;background:#05030a;border:1px solid var(--line);border-radius:var(--r-md);min-height:60px"></div>
+
+        <h2 style="margin-top:52px">Полезные команды</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">↩️</div><h3>Откат</h3><p><code>git revert &lt;hash&gt;</code> — безопасно создаёт коммит-отмену.</p></div>
+          <div class="feature-card"><div class="feature-ico">🧯</div><h3>Сброс</h3><p><code>git reset --soft HEAD~1</code> — отменить коммит, изменения в staged.</p></div>
+          <div class="feature-card"><div class="feature-ico">📥</div><h3>Обновление</h3><p><code>git pull origin main</code> — fetch + merge.</p></div>
+        </div>
+
+        <div class="lesson-footer">
+          <div class="lesson-footer-progress"></div>
+          <button class="mark-read-btn" data-lecture="03" type="button">Отметить как прочитанную</button>
+          <div style="display:flex;gap:8px;margin-left:auto">
+            <a class="btn btn-ghost mini-btn" href="lecture-02.html">← 02</a>
+            <a class="btn btn-ghost mini-btn" href="lecture-04.html">04 · Сети →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">DevOps Course</b></p><p style="margin-top:6px">Интерактивный курс по DevOps.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

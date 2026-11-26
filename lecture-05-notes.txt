@@ -1,0 +1,71 @@
+ЛЕКЦИЯ 05 — DOCKER И КОНТЕЙНЕРЫ
+==================================
+
+ЗАЧЕМ DOCKER
+Решает проблему «у меня работает, у тебя нет»: упаковывает
+приложение + зависимости в неизменяемый образ.
+
+КОНТЕЙНЕР ≠ VM
+  VM: своё ядро, свой bootloader, минуты запуска, гигабайты
+  Контейнер: общее ядро хоста + namespace/cgroups, секунды, МБ
+
+ОБРАЗ vs КОНТЕЙНЕР
+  Образ    — статический шаблон (read-only)
+  Контейнер — запущенный экземпляр образа
+
+СЛОИ
+  Каждая инструкция Dockerfile создаёт слой.
+  Слои кэшируются: если слой не изменился — переиспользуется.
+  Меняй сначала то, что меняется редко (FROM, RUN apt-get),
+  в конце — COPY ./app.
+
+ОСНОВНЫЕ КОМАНДЫ
+  docker build -t app:1.0 .
+  docker run -p 3000:3000 app:1.0
+  docker ps / docker ps -a
+  docker logs <id>
+  docker exec -it <id> sh
+  docker stop <id> / docker rm <id>
+  docker rmi app:1.0
+  docker images
+
+DOCKERFILE — ЧАСТЫЕ ИНСТРУКЦИИ
+  FROM        базовый образ (пиннить версию!)
+  RUN         выполнить команду в момент сборки
+  COPY        скопировать файлы из хоста в образ
+  WORKDIR     рабочая директория
+  ENV         переменные окружения
+  EXPOSE      объявить порт
+  CMD         команда запуска (переопределяется)
+  ENTRYPOINT  команда запуска (не переопределяется легко)
+
+VOLUMES
+  docker volume create pgdata
+  docker run -v pgdata:/var/lib/postgresql/data postgres:16
+  Бинд-маунт: -v $(pwd):/app (для локальной разработки)
+
+СЕТИ
+  docker network create my-net
+  docker run --network my-net --name db postgres
+  docker run --network my-net --name app my-app
+  → app видит db по имени "db"
+
+BEST PRACTICES
+  - Multi-stage builds (build + runtime)
+  - Минимальные базовые образы (alpine, distroless)
+  - Пиннинг версий (node:20.11.1-alpine, не latest)
+  - USER node (не root)
+  - Чистка кэша apt: rm -rf /var/lib/apt/lists/*
+  - Не копировать .env / секреты в образ
+  - .dockerignore для node_modules, .git
+
+MULTI-STAGE ПРИМЕР
+  FROM node:20 AS build
+  WORKDIR /app
+  COPY package*.json .
+  RUN npm ci
+  COPY . .
+  RUN npm run build
+
+  FROM nginx:alpine
+  COPY --from=build /app/dist /usr/share/nginx/html

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 08 · Мониторинг и безопасность · DevOps Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span class="brand-text"><b>DEVOPS COURSE</b><span>Лекция 08</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="course.html">Программа</a>
+      <a class="nav-cta" href="course.html">К экзамену →</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← К программе</a>
+        <span class="eyebrow">Лекция 08 · 60 мин</span>
+        <h1>Мониторинг и <span class="grad-text">безопасность</span></h1>
+        <p class="lead">Prometheus, Grafana, логи, алерты, секреты и best practices безопасности. Покрутим живой дашборд метрик.</p>
+        <div class="lecture-progress"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+
+        <div class="materials">
+          <div class="material-card material-video">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/1v0o9_L9uFw"
+                title="Лекция 08 · Мониторинг и безопасность"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-presentation"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <div class="material-caption">
+              <span><b>Что посмотреть:</b> Prometheus + Grafana — мониторинг</span>
+              <span class="mono" style="color:var(--dim)">video-08 · ~15 мин</span>
+            </div>
+          </div>
+          <div class="material-card material-txt">
+            <div class="material-icon">📄</div>
+            <h3>Конспект лекции</h3>
+            <p>Три столпа наблюдаемости, метрики/логи/трейсы, PromQL, алерты, секреты и чек-лист безопасности.</p>
+            <div class="material-meta"><span>.txt</span><span>6 КБ</span><span>8 разделов</span></div>
+            <a class="btn btn-ghost" href="lecture-08-notes.txt" download="lecture-08-notes.txt">📥 Скачать конспект</a>
+          </div>
+        </div>
+
+        <h2>Три столпа наблюдаемости</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">📊</div><h3>Metrics</h3><p>Числа во времени: CPU, RPS, latency. Prometheus + Grafana.</p></div>
+          <div class="feature-card"><div class="feature-ico">📝</div><h3>Logs</h3><p>Текстовые события: ошибки, стектрейсы. ELK, Loki.</p></div>
+          <div class="feature-card"><div class="feature-ico">🔍</div><h3>Traces</h3><p>Путь запроса по микросервисам. Jaeger, Tempo.</p></div>
+        </div>
+
+        <h2 style="margin-top:52px">Практика: живой дашборд</h2>
+        <p class="lead" style="margin:12px 0 14px">Метрики обновляются в реальном времени. Нажмите «Нагрузить систему» — статусы переключатся на warning/critical.</p>
+
+        <div class="monitor-grid" id="monitorGrid"></div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn btn-primary mini-btn" id="monitorStress" type="button">🔥 Нагрузить систему</button>
+          <button class="btn btn-ghost mini-btn" id="monitorReset" type="button">↺ Сбросить метрики</button>
+        </div>
+
+        <h2 style="margin-top:52px">PromQL: язык запросов</h2>
+        <div class="terminal">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>queries.promql</span></div>
+          <pre style="padding:16px;font-family:var(--mono);font-size:.78rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0">rate(http_requests_total[5m])
+
+histogram_quantile(0.95,
+  rate(http_request_duration_seconds_bucket[5m]))
+
+sum(rate(http_requests_total{status=~"5.."}[5m]))
+/
+sum(rate(http_requests_total[5m]))
+
+topk(5, sum by (pod) (
+  rate(container_cpu_usage_seconds_total[5m])))</pre>
+        </div>
+
+        <h2 style="margin-top:44px">Алерты</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">🚨</div><h3>Что алертить</h3><p>Симптомы для пользователя: рост 5xx, падение RPS, latency.</p></div>
+          <div class="feature-card"><div class="feature-ico">📞</div><h3>Куда</h3><p>Alertmanager → Slack, Telegram, PagerDuty.</p></div>
+          <div class="feature-card"><div class="feature-ico">⏱️</div><h3>Правила</h3><p><code>for: 5m</code> — антидребезг.</p></div>
+        </div>
+
+        <h2 style="margin-top:44px">Безопасность: чек-лист</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">🔐</div><h3>Секреты</h3><p>Vault, AWS Secrets Manager, не в Git.</p></div>
+          <div class="feature-card"><div class="feature-ico">👤</div><h3>Наименьшие права</h3><p>RBAC, не root в контейнерах.</p></div>
+          <div class="feature-card"><div class="feature-ico">🧱</div><h3>Изоляция</h3><p>Network policies, отдельные кластеры.</p></div>
+          <div class="feature-card"><div class="feature-ico">🛡️</div><h3>Сканирование</h3><p>Trivy, Snyk, Dependabot.</p></div>
+          <div class="feature-card"><div class="feature-ico">🔑</div><h3>SSO и RBAC</h3><p>Единый вход для инфраструктуры.</p></div>
+          <div class="feature-card"><div class="feature-ico">📋</div><h3>Аудит и бэкапы</h3><p>Audit log, регулярные бэкапы etcd.</p></div>
+        </div>
+
+        <div class="lesson-footer">
+          <div class="lesson-footer-progress"></div>
+          <button class="mark-read-btn" data-lecture="08" type="button">Отметить как прочитанную</button>
+          <div style="display:flex;gap:8px;margin-left:auto">
+            <a class="btn btn-ghost mini-btn" href="lecture-07.html">← 07</a>
+            <a class="btn btn-primary mini-btn" href="course.html">К экзамену →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">DevOps Course</b></p><p style="margin-top:6px">Интерактивный курс по DevOps.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

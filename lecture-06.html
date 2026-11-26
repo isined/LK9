@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 06 · CI/CD и автоматизация · DevOps Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span class="brand-text"><b>DEVOPS COURSE</b><span>Лекция 06</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="course.html">Программа</a>
+      <a class="nav-cta" href="lecture-07.html">Лекция 07 →</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← К программе</a>
+        <span class="eyebrow">Лекция 06 · 55 мин</span>
+        <h1>CI/CD и <span class="grad-text">автоматизация</span></h1>
+        <p class="lead">Пайплайны, GitHub Actions, стадии сборки, тестирования и деплоя. Запустим CI/CD-пайплайн вживую.</p>
+        <div class="lecture-progress"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+
+        <div class="materials">
+          <div class="material-card material-video">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/8b9U7z6gSNo"
+                title="Лекция 06 · CI/CD и автоматизация"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-presentation"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <div class="material-caption">
+              <span><b>Что посмотреть:</b> CI/CD на практике — GitHub Actions</span>
+              <span class="mono" style="color:var(--dim)">video-06 · ~14 мин</span>
+            </div>
+          </div>
+          <div class="material-card material-txt">
+            <div class="material-icon">📄</div>
+            <h3>Конспект лекции</h3>
+            <p>CI vs CD, стадии пайплайна, YAML-синтаксис GitHub Actions, секреты и стратегии деплоя.</p>
+            <div class="material-meta"><span>.txt</span><span>5 КБ</span><span>7 разделов</span></div>
+            <a class="btn btn-ghost" href="lecture-06-notes.txt" download="lecture-06-notes.txt">📥 Скачать конспект</a>
+          </div>
+        </div>
+
+        <h2>CI и CD — в чём разница</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">🔄</div><h3>CI — Continuous Integration</h3><p>Каждый пуш в main: сборка, линт, тесты.</p></div>
+          <div class="feature-card"><div class="feature-ico">📦</div><h3>CD — Continuous Delivery</h3><p>Код всегда готов к деплою. Кнопка — вручную.</p></div>
+          <div class="feature-card"><div class="feature-ico">🚀</div><h3>CD — Continuous Deployment</h3><p>Каждый зелёный билд едет в прод сам.</p></div>
+        </div>
+
+        <h2 style="margin-top:52px">Практика: запустим пайплайн</h2>
+        <div class="pipeline" id="cicdPipeline"></div>
+        <div style="margin:18px 0">
+          <button class="btn btn-primary" id="cicdRun" type="button">▶ Запустить пайплайн</button>
+        </div>
+
+        <h3>Лог выполнения</h3>
+        <div class="terminal" style="margin-top:10px">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>pipeline.log</span></div>
+          <pre id="cicdLog" style="padding:16px;font-family:var(--mono);font-size:.8rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0;min-height:150px;white-space:pre-wrap"></pre>
+        </div>
+
+        <h2 style="margin-top:52px">GitHub Actions: типичный workflow</h2>
+        <div class="terminal">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>.github/workflows/ci.yml</span></div>
+          <pre style="padding:16px;font-family:var(--mono);font-size:.78rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0">name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - run: echo "Deploying to prod..."
+      - run: ./scripts/deploy.sh
+        env:
+          API_TOKEN: ${{ secrets.API_TOKEN }}</pre>
+        </div>
+
+        <h2 style="margin-top:44px">Стратегии деплоя</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">🔵🟢</div><h3>Blue/Green</h3><p>Две среды, мгновенное переключение трафика.</p></div>
+          <div class="feature-card"><div class="feature-ico">🐤</div><h3>Canary</h3><p>1–5% трафика на новую версию.</p></div>
+          <div class="feature-card"><div class="feature-ico">🌊</div><h3>Rolling</h3><p>Постепенная замена подов/инстансов.</p></div>
+        </div>
+
+        <h2 style="margin-top:44px">Секреты в CI/CD</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">🔐</div><h3>GitHub Secrets</h3><p><code>${{ secrets.API_TOKEN }}</code> — в логи не попадает.</p></div>
+          <div class="feature-card"><div class="feature-ico">🗝️</div><h3>Vault / SSM</h3><p>HashiCorp Vault, AWS Secrets Manager.</p></div>
+          <div class="feature-card"><div class="feature-ico">🚫</div><h3>Не логируйте</h3><p><code>echo $TOKEN</code> — плохо.</p></div>
+        </div>
+
+        <div class="lesson-footer">
+          <div class="lesson-footer-progress"></div>
+          <button class="mark-read-btn" data-lecture="06" type="button">Отметить как прочитанную</button>
+          <div style="display:flex;gap:8px;margin-left:auto">
+            <a class="btn btn-ghost mini-btn" href="lecture-05.html">← 05</a>
+            <a class="btn btn-ghost mini-btn" href="lecture-07.html">07 · K8s →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">DevOps Course</b></p><p style="margin-top:6px">Интерактивный курс по DevOps.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

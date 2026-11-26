@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Программа интерактивного курса по DevOps: 8 лекций от культуры до Kubernetes и мониторинга. Финальный экзамен на 24 вопроса.">
+  <title>Программа курса · DevOps Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="DevOps Course, на главную">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span class="brand-text"><b>DEVOPS COURSE</b><span>Программа</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню">
+      <span></span>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="lecture-08.html">Лекция 08</a>
+      <a class="nav-cta" href="index.html">← На главную</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="course-hero">
+      <div class="wrap">
+        <a class="back-link" href="index.html">← На главную</a>
+        <span class="eyebrow">Программа курса</span>
+        <h1>8 лекций: от <span class="grad-text">культуры DevOps</span> до <span class="grad-text">боевого мониторинга</span></h1>
+        <p class="lead">Каждая лекция — самостоятельная интерактивная страница с лабораторией и практикой. Прочитанные лекции сохраняются в браузере и открывают финальный экзамен.</p>
+        <div class="course-meta">
+          <div class="stat"><b id="courseTotal">8</b><span>всего лекций</span></div>
+          <div class="stat"><b id="courseAvailable">8</b><span>уже доступно</span></div>
+          <div class="stat"><b id="courseSoon">0</b><span>скоро</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="lecture-list" id="lectureList"></div>
+      </div>
+    </section>
+
+    <section id="final-test">
+      <div class="wrap">
+        <div class="section-head reveal" style="text-align:center">
+          <span class="eyebrow" style="justify-content:center">Финальный экзамен</span>
+          <h2>Проверьте всё, что узнали</h2>
+          <p class="lead" style="margin-left:auto;margin-right:auto">24 вопроса — по 3 на каждую лекцию. Тест откроется автоматически, когда вы отметите все 8 лекций как прочитанные.</p>
+        </div>
+        <div class="glass-card reveal" id="finalTestShell">
+          <!-- JS вставит либо замок с прогресс-баром, либо сам тест -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <p><b style="color:var(--text)">DevOps Course</b></p>
+        <p style="margin-top:6px">Интерактивный курс: культура, Linux, Docker, CI/CD, Kubernetes и мониторинг.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="course.html">Курс</a>
+        <a href="lecture-08.html">Лекция 08</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Прокрутить наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

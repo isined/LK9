@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 01 · Введение в DevOps · DevOps Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span class="brand-text"><b>DEVOPS COURSE</b><span>Лекция 01</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="course.html">Программа</a>
+      <a class="nav-cta" href="lecture-02.html">Лекция 02 →</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← К программе</a>
+        <span class="eyebrow">Лекция 01 · 35 мин</span>
+        <h1>Введение в <span class="grad-text">DevOps</span></h1>
+        <p class="lead">Что такое DevOps на самом деле, откуда он взялся, и почему культура и процессы важнее инструментов. Разберём путь от идеи до продакшена через 6 стадий.</p>
+        <div class="lecture-progress"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+
+        <div class="materials">
+          <div class="material-card material-video">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/mMEeidcHpoY"
+                title="Лекция 01 · Введение в DevOps"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-presentation"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <div class="material-caption">
+              <span><b>Что посмотреть:</b> что такое DevOps и зачем он нужен</span>
+              <span class="mono" style="color:var(--dim)">video-01 · ~12 мин</span>
+            </div>
+          </div>
+          <div class="material-card material-txt">
+            <div class="material-icon">📄</div>
+            <h3>Конспект лекции</h3>
+            <p>PDF/TXT с ключевыми определениями, CALMS, метриками DORA и стадиями пайплайна. Удобно для повторения и конспектов перед собесом.</p>
+            <div class="material-meta"><span>.txt</span><span>4 КБ</span><span>5 разделов</span></div>
+            <a class="btn btn-ghost" href="lecture-01-notes.txt" download="lecture-01-notes.txt">📥 Скачать конспект</a>
+          </div>
+        </div>
+
+        <h2>Что такое DevOps?</h2>
+        <p class="lead" style="margin:12px 0 18px">DevOps — это <b>культура, практики и инструменты</b>, которые сближают разработку (Dev) и эксплуатацию (Ops), чтобы доставлять ценность пользователю быстрее и надёжнее.</p>
+        <div class="info-block"><b>Ключевая идея:</b> DevOps — не должность и не один инструмент. Это способ работы, при котором разработчики отвечают за свой код в проде, а эксплуатация участвует в разработке.</div>
+
+        <h2 style="margin-top:44px">Акроним CALMS</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">🤝</div><h3>Culture</h3><p>Доверие, общая ответственность, отсутствие «стены» между командами.</p></div>
+          <div class="feature-card"><div class="feature-ico">⚙️</div><h3>Automation</h3><p>Сборка, тесты, деплой — всё автоматизируется.</p></div>
+          <div class="feature-card"><div class="feature-ico">📏</div><h3>Lean</h3><p>Меньше WIP, короче итерации, быстрая обратная связь.</p></div>
+          <div class="feature-card"><div class="feature-ico">📊</div><h3>Measurement</h3><p>Метрики DORA: lead time, deploy freq, MTTR, CFR.</p></div>
+          <div class="feature-card"><div class="feature-ico">🔗</div><h3>Sharing</h3><p>Знания и ответственность распределены.</p></div>
+        </div>
+
+        <h2 style="margin-top:44px">Путь от идеи до продакшена</h2>
+        <p class="lead" style="margin:12px 0 8px">Нажмите на стадию, чтобы узнать подробнее, или запустите весь пайплайн.</p>
+        <div class="pipeline" id="pipeline01"></div>
+        <div class="pipe-detail" id="pipelineDetail01"></div>
+        <div style="margin-top:18px">
+          <button class="btn btn-primary" id="runPipeline01" type="button">▶ Запустить пайплайн</button>
+        </div>
+
+        <h2 style="margin-top:52px">Зачем это бизнесу</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">🚀</div><h3>Скорость</h3><p>Релизы каждый день вместо раза в квартал.</p></div>
+          <div class="feature-card"><div class="feature-ico">🛡️</div><h3>Стабильность</h3><p>Быстрый откат, предсказуемость, меньше сбоев.</p></div>
+          <div class="feature-card"><div class="feature-ico">💬</div><h3>Обратная связь</h3><p>Идеи и баги быстрее доходят до команды.</p></div>
+        </div>
+
+        <div class="info-block" style="margin-top:28px"><b>Что дальше:</b> перейдём к Linux — основе основ DevOps. Без терминала не обходится ни один пайплайн.</div>
+
+        <div class="lesson-footer">
+          <div class="lesson-footer-progress"></div>
+          <button class="mark-read-btn" data-lecture="01" type="button">Отметить как прочитанную</button>
+          <a class="btn btn-ghost mini-btn" href="lecture-02.html" style="margin-left:auto">Лекция 02 · Linux →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">DevOps Course</b></p><p style="margin-top:6px">Интерактивный курс по DevOps.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

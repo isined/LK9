@@ -1,0 +1,72 @@
+ЛЕКЦИЯ 07 — KUBERNETES И ОРКЕСТРАЦИЯ
+======================================
+
+ЗАЧЕМ KUBERNETES
+Docker запускает один контейнер. В проде — десятки сервисов,
+сотни контейнеров, несколько серверов. K8s управляет этим:
+распределяет нагрузку, перезапускает упавшее, даёт сервис-
+дискавери и rolling-обновления.
+
+КЛЮЧЕВЫЕ АБСТРАКЦИИ
+  Pod          — 1+ контейнеров с общим network/storage
+  ReplicaSet   — держит N реплик подов
+  Deployment   — декларация + rolling update + rollback
+  Service      — стабильный DNS и балансировка
+  ConfigMap    — конфиги (не секретные)
+  Secret       — секреты (base64, лучше — sealed/ESO)
+  Ingress      — HTTP-роутинг снаружи
+  Namespace    — логическая изоляция
+
+АРХИТЕКТУРА КЛАСТЕРА
+  Control Plane:
+    - API server    — единственная точка входа
+    - etcd          — key-value хранилище состояния
+    - Scheduler     — решает, на какую ноду ставить под
+    - Controller Mgr — следит за состоянием
+  Nodes:
+    - kubelet       — агент на ноде
+    - kube-proxy    — сеть и балансировка
+    - container runtime (containerd)
+
+KUBECTL — ШПАРГАЛКА
+  kubectl get pods [-A] [-w]
+  kubectl describe pod <name>          # смотреть Events
+  kubectl logs -f <pod> [-c container]
+  kubectl logs --previous <pod>        # лог упавшего
+  kubectl exec -it <pod> -- sh
+  kubectl apply -f file.yaml
+  kubectl delete -f file.yaml
+  kubectl rollout status deploy/app
+  kubectl rollout undo deploy/app
+  kubectl scale deploy/app --replicas=5
+  kubectl port-forward svc/app 3000:80
+  kubectl top pods                     # метрики (нужен metrics-server)
+
+DEPLOYMENT-МАНИФЕСТ — КЛЮЧЕВЫЕ ПОЛЯ
+  replicas           — количество реплик
+  selector           — по каким лейблам находить поды
+  template           — шаблон пода
+  containers[].image — образ
+  resources.requests — минимум для планировщика
+  resources.limits   — максимум (OOMKilled при превышении)
+  readinessProbe     — когда под готов принимать трафик
+  livenessProbe      — когда перезапускать под
+  strategy           — RollingUpdate (по умолчанию) / Recreate
+
+ТИПИЧНЫЕ ПРОБЛЕМЫ
+  ImagePullBackOff  — неверное имя образа / нет доступа к registry
+  CrashLoopBackOff  — контейнер падает при старте (смотри logs --previous)
+  Pending           — планировщик не может разместить (ресурсы?)
+  OOMKilled         — превышение memory limit
+  Evicted           — нода под давлением (нет места)
+
+ROLLING UPDATE
+  По умолчанию: maxSurge=25%, maxUnavailable=25%.
+  Новые поды поднимаются → старые гасятся → без простоя.
+  Откат: kubectl rollout undo deploy/app
+
+ЛОКАЛЬНЫЕ КЛАСТЕРЫ ДЛЯ ОБУЧЕНИЯ
+  minikube      — самый простой
+  kind          — Kubernetes IN Docker
+  k3s           — лёгкий продакшен-ориентированный
+  Docker Desktop — встроенный Kubernetes

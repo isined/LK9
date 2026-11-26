@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивный курс по DevOps: от культуры и Linux до Docker, Kubernetes и мониторинга. 8 практических лекций.">
+  <title>DevOps Course · Интерактивный курс</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="DevOps Course, на главную">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span class="brand-text"><b>DEVOPS COURSE</b><span>Интерактивный курс</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню">
+      <span></span>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="#about">О курсе</a>
+      <a href="#features">Что изучите</a>
+      <a href="#curriculum">Программа</a>
+      <a href="#format">Формат</a>
+      <a class="nav-cta" href="course.html">К курсу →</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Интерактивный курс · DevOps</span>
+          <h1>От <span class="grad-text">git push</span> до <span class="grad-text">продакшена</span> на автопилоте</h1>
+          <p class="lead">Восемь практических лекций о том, как устроен современный DevOps: Linux, Git, сети, Docker, CI/CD, Kubernetes и мониторинг. Без воды и скучных стен — только терминал, конфиги и настоящие пайплайны.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="course.html">Перейти к курсу <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost btn-lg" href="#about">Узнать больше</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>8</b><span>лекций в программе</span></div>
+            <div class="stat"><b>8</b><span>интерактивных лабораторий</span></div>
+            <div class="stat"><b>24</b><span>вопроса в экзамене</span></div>
+          </div>
+        </div>
+        <div class="glass-card" style="padding:24px">
+          <div class="terminal" style="border:1px solid var(--line2)">
+            <div class="term-head">
+              <span class="term-dot r"></span>
+              <span class="term-dot y"></span>
+              <span class="term-dot g"></span>
+              <span>deploy.sh — bash</span>
+            </div>
+            <pre id="heroCode" style="padding:18px;font-size:.78rem;line-height:1.75;color:#d4c9f0;max-height:none">$ git push origin main
+<span style="color:var(--green)">✓</span> CI/CD pipeline triggered
+
+$ docker build -t app:$SHA .
+<span style="color:var(--acid)">→</span> Step 1/7 : FROM ubuntu:22.04
+<span style="color:var(--acid)">→</span> Step 5/7 : RUN npm install
+<span style="color:var(--green)">✓</span> Image built in 12.4s
+
+$ kubectl apply -f k8s/
+<span style="color:var(--purple)">→</span> deployment.apps/app configured
+<span style="color:var(--purple)">→</span> service/app exposed :80
+
+<span style="color:var(--acid)">$ curl https://api.devops-lab.io/health</span>
+<span style="color:var(--green)">200 OK</span> · uptime 99.98% · pods 3/3</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">О курсе</span>
+          <h2>DevOps — это про практику, а не про слайды</h2>
+          <p class="lead">Курс построен вокруг реальных задач: собрать образ, задеплоить пайплайн, отладить контейнер, поймать алерт. Каждая тема — интерактив, а не конспект для запоминания.</p>
+        </div>
+        <div class="format-steps">
+          <div class="format-step reveal">
+            <div class="step-num">01</div>
+            <h3>Короткая теория</h3>
+            <p>Только то, что реально пригодится: команды, конфиги, схемы и best practices без воды.</p>
+          </div>
+          <div class="format-step reveal">
+            <div class="step-num">02</div>
+            <h3>Интерактив в каждой лекции</h3>
+            <p>Симулятор терминала, git-граф, сборщик Docker-слоёв, runner CI/CD, K8s-планировщик, живой мониторинг-дашборд.</p>
+          </div>
+          <div class="format-step reveal">
+            <div class="step-num">03</div>
+            <h3>Прогресс и экзамен</h3>
+            <p>Отмечайте пройденные лекции, следите за прогрессом и откройте финальный экзамен на 24 вопроса.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Что изучите</span>
+          <h2>Шесть навыков, с которыми берут в команду</h2>
+          <p class="lead">К концу курса вы будете понимать путь от коммита до продакшена, уметь настраивать пайплайны и управлять контейнерами — как настоящий DevOps-инженер.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-ico">🌱</div>
+            <h3>Культура DevOps</h3>
+            <p>Что такое DevOps, CALMS, CI/CD и почему процесс важнее набора инструментов.</p>
+            <span class="tag" style="margin-top:12px;display:inline-block">Лекция 01</span>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-ico">🐧</div>
+            <h3>Linux и командная строка</h3>
+            <p>Файловая система, права доступа, процессы, bash-скрипты и работа с логами.</p>
+            <span class="tag" style="margin-top:12px;display:inline-block">Лекция 02</span>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-ico">🌿</div>
+            <h3>Git и контроль версий</h3>
+            <p>Коммиты, ветки, merge/rebase, PR и понятная история репозитория.</p>
+            <span class="tag" style="margin-top:12px;display:inline-block">Лекция 03</span>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-ico">🔌</div>
+            <h3>Сети и протоколы</h3>
+            <p>HTTP, DNS, TCP/IP, порты и статус-коды. Что происходит между запросом и ответом.</p>
+            <span class="tag" style="margin-top:12px;display:inline-block">Лекция 04</span>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-ico">🐳</div>
+            <h3>Docker и Kubernetes</h3>
+            <p>Контейнеры, образы, Dockerfile, поды, сервисы и оркестрация через kubectl.</p>
+            <span class="tag" style="margin-top:12px;display:inline-block">Лекции 05, 07</span>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-ico">📊</div>
+            <h3>CI/CD и мониторинг</h3>
+            <p>GitHub Actions, автотесты, деплой, Prometheus, Grafana, алерты и безопасность.</p>
+            <span class="tag" style="margin-top:12px;display:inline-block">Лекции 06, 08</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRICULUM -->
+    <section id="curriculum">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Программа</span>
+          <h2>От «что такое DevOps» до боевого мониторинга</h2>
+          <p class="lead">8 самостоятельных интерактивных лекций. Каждая — отдельная страница с лабораторией и практикой.</p>
+        </div>
+        <div class="curriculum-preview reveal">
+          <a class="curriculum-item" href="lecture-01.html"><span class="cnum">01</span><span class="cbody"><b>Введение в DevOps</b><small>Культура, CALMS, SDLC</small></span><span class="badge acid">Доступна</span></a>
+          <a class="curriculum-item" href="lecture-02.html"><span class="cnum">02</span><span class="cbody"><b>Linux для DevOps</b><small>Bash, права, процессы</small></span><span class="badge acid">Доступна</span></a>
+          <a class="curriculum-item" href="lecture-03.html"><span class="cnum">03</span><span class="cbody"><b>Git и контроль версий</b><small>Коммиты, ветки, merge</small></span><span class="badge acid">Доступна</span></a>
+          <a class="curriculum-item" href="lecture-04.html"><span class="cnum">04</span><span class="cbody"><b>Сети и протоколы</b><small>HTTP, DNS, TCP/IP</small></span><span class="badge acid">Доступна</span></a>
+          <a class="curriculum-item" href="lecture-05.html"><span class="cnum">05</span><span class="cbody"><b>Docker и контейнеры</b><small>Образы, слои, volumes</small></span><span class="badge acid">Доступна</span></a>
+          <a class="curriculum-item" href="lecture-06.html"><span class="cnum">06</span><span class="cbody"><b>CI/CD и автоматизация</b><small>Пайплайны, GitHub Actions</small></span><span class="badge acid">Доступна</span></a>
+          <a class="curriculum-item" href="lecture-07.html"><span class="cnum">07</span><span class="cbody"><b>Kubernetes и оркестрация</b><small>Pods, services, kubectl</small></span><span class="badge acid">Доступна</span></a>
+          <a class="curriculum-item" href="lecture-08.html"><span class="cnum">08</span><span class="cbody"><b>Мониторинг и безопасность</b><small>Prometheus, Grafana, alerts</small></span><span class="badge acid">Доступна</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMAT -->
+    <section id="format">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Формат</span>
+          <h2>Как устроено обучение</h2>
+          <p class="lead">Никаких вебинаров на два часа. Только компактные лекции и интерактив, который помогает закрепить навык сразу.</p>
+        </div>
+        <div class="format-steps">
+          <div class="format-step reveal">
+            <div class="step-num">01</div>
+            <h3>Читайте</h3>
+            <p>Короткие блоки с реальными командами, конфигами и схемами — без «воды».</p>
+          </div>
+          <div class="format-step reveal">
+            <div class="step-num">02</div>
+            <h3>Играйте</h3>
+            <p>Терминал, git-граф, сборка образа, пайплайн, K8s-кластер, живые метрики — в каждой лекции.</p>
+          </div>
+          <div class="format-step reveal">
+            <div class="step-num">03</div>
+            <h3>Фиксируйте прогресс</h3>
+            <p>Отметка «прочитано», сохранение в браузере, разблокировка финального экзамена.</p>
+          </div>
+        </div>
+        <div class="reveal" style="text-align:center;margin-top:44px">
+          <a class="btn btn-primary btn-lg" href="course.html">Открыть курс <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <p><b style="color:var(--text)">DevOps Course</b></p>
+        <p style="margin-top:6px">Интерактивный курс: культура, Linux, Docker, CI/CD, Kubernetes и мониторинг.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="course.html">Курс</a>
+        <a href="lecture-08.html">Лекция 08</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Прокрутить наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

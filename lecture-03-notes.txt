@@ -1,0 +1,52 @@
+ЛЕКЦИЯ 03 — GIT И КОНТРОЛЬ ВЕРСИЙ
+====================================
+
+ЧТО ТАКОЕ GIT
+Распределённая система контроля версий. Каждый разработчик
+хранит полную историю локально, обмен идёт через удалённый
+репозиторий (GitHub, GitLab, Bitbucket).
+
+ТРИ СОСТОЯНИЯ ФАЙЛА
+  Modified  — файл изменён, но не в индексе
+  Staged    — изменения в индексе (после git add)
+  Committed — зафиксировано (после git commit)
+
+БАЗОВЫЕ КОМАНДЫ
+  git status
+  git add .
+  git commit -m feat add login
+  git log --oneline --graph
+  git branch featurelogin
+  git checkout featurelogin   # или git switch
+  git merge featurelogin
+  git pull origin main
+  git push origin main
+
+MERGE vs REBASE
+  Merge
+    - создаёт merge-коммит
+    - сохраняет историю веток
+    - безопасно в публичных ветках
+    - git checkout main && git merge feature
+
+  Rebase
+    - переносит коммиты поверх целевой ветки
+    - линейная история
+    - НЕЛЬЗЯ в публичных ветках!
+    - git checkout feature && git rebase main
+
+FEATURE-BRANCH WORKFLOW
+  main — всегда готова к деплою
+  Фичи — в отдельных ветках
+  Слияние — через Pull Request + code review
+
+ОТКАТ ИЗМЕНЕНИЙ
+  git revert hash            — безопасно, создаёт коммит-отмену
+  git reset --soft HEAD~1      — отменить коммит, изменения в staged
+  git reset --hard HEAD~1      — удалить коммит и изменения (осторожно!)
+
+ЧАСТЫЕ ОШИБКИ НОВИЧКОВ
+  - Коммиты fix, update, 123 — пишите осмысленно
+  - Работать прямо в main — используйте ветки
+  - Коммитить секреты (.env) — добавьте в .gitignore
+  - Force push в общие ветки — нельзя

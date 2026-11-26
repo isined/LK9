@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 07 · Kubernetes и оркестрация · DevOps Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span class="brand-text"><b>DEVOPS COURSE</b><span>Лекция 07</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="course.html">Программа</a>
+      <a class="nav-cta" href="lecture-08.html">Лекция 08 →</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← К программе</a>
+        <span class="eyebrow">Лекция 07 · 65 мин</span>
+        <h1>Kubernetes и <span class="grad-text">оркестрация</span></h1>
+        <p class="lead">Поды, сервисы, деплойменты, реплики и как K8s управляет контейнерами. Соберём кластер вживую.</p>
+        <div class="lecture-progress"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+
+        <div class="materials">
+          <div class="material-card material-video">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/2Z9m77pG8vU"
+                title="Лекция 07 · Kubernetes и оркестрация"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-presentation"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <div class="material-caption">
+              <span><b>Что посмотреть:</b> Kubernetes за 15 минут</span>
+              <span class="mono" style="color:var(--dim)">video-07 · ~16 мин</span>
+            </div>
+          </div>
+          <div class="material-card material-txt">
+            <div class="material-icon">📄</div>
+            <h3>Конспект лекции</h3>
+            <p>Архитектура K8s, Pod/ReplicaSet/Deployment/Service, YAML-манифесты и kubectl-команды.</p>
+            <div class="material-meta"><span>.txt</span><span>6 КБ</span><span>8 разделов</span></div>
+            <a class="btn btn-ghost" href="lecture-07-notes.txt" download="lecture-07-notes.txt">📥 Скачать конспект</a>
+          </div>
+        </div>
+
+        <h2>Зачем нужен Kubernetes</h2>
+        <p class="lead" style="margin:12px 0 14px">Docker запускает один контейнер. В проде — десятки сервисов и несколько серверов. K8s распределяет нагрузку, перезапускает упавшее, даёт сервис-дискавери.</p>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">📈</div><h3>Автомасштабирование</h3><p>Нагрузка растёт → новые реплики.</p></div>
+          <div class="feature-card"><div class="feature-ico">🔄</div><h3>Self-healing</h3><p>Под упал — контроллер создаёт новый.</p></div>
+          <div class="feature-card"><div class="feature-ico">🌐</div><h3>Service discovery</h3><p>Сервис по DNS-имени, а не по IP.</p></div>
+        </div>
+
+        <h2 style="margin-top:52px">Ключевые абстракции</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">📦</div><h3>Pod</h3><p>1+ контейнеров с общими network/storage.</p></div>
+          <div class="feature-card"><div class="feature-ico">♻️</div><h3>ReplicaSet</h3><p>Следит за количеством подов.</p></div>
+          <div class="feature-card"><div class="feature-ico">📜</div><h3>Deployment</h3><p>Декларация реплик + rolling update.</p></div>
+          <div class="feature-card"><div class="feature-ico">🔗</div><h3>Service</h3><p>Стабильный DNS и балансировка.</p></div>
+          <div class="feature-card"><div class="feature-ico">🔒</div><h3>ConfigMap / Secret</h3><p>Конфиги и секреты отдельно от образа.</p></div>
+          <div class="feature-card"><div class="feature-ico">📥</div><h3>Ingress</h3><p>HTTP-роутинг снаружи.</p></div>
+        </div>
+
+        <h2 style="margin-top:52px">Практика: планировщик подов</h2>
+        <p class="lead" style="margin:12px 0 14px">Мини-кластер из трёх нод. Планировщик ставит каждый новый под на наименее загруженную ноду.</p>
+
+        <div class="k8s-cluster" id="k8sCluster"></div>
+        <div class="k8s-controls">
+          <button class="btn btn-primary mini-btn" id="k8sDeploy" type="button">+ kubectl run app</button>
+          <button class="btn btn-ghost mini-btn" id="k8sReset" type="button">↺ Удалить все поды</button>
+          <span class="k8s-stat" id="k8sStat"></span>
+        </div>
+
+        <h2 style="margin-top:52px">Deployment-манифест</h2>
+        <div class="terminal">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>deployment.yaml</span></div>
+          <pre style="padding:16px;font-family:var(--mono);font-size:.78rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: web }
+  template:
+    metadata:
+      labels: { app: web }
+    spec:
+      containers:
+        - name: web
+          image: registry.example.com/app:1.4.2
+          ports:
+            - containerPort: 3000
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits:   { cpu: 500m, memory: 256Mi }</pre>
+        </div>
+
+        <h2 style="margin-top:44px">kubectl: шпаргалка</h2>
+        <div class="terminal" style="margin:18px 0">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>kubectl.sh</span></div>
+          <pre style="padding:16px;font-family:var(--mono);font-size:.8rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0">kubectl get pods
+kubectl describe pod <name>
+kubectl logs -f <pod>
+kubectl exec -it <pod> -- sh
+kubectl apply -f deployment.yaml
+kubectl rollout status deploy/app
+kubectl rollout undo deploy/app
+kubectl scale deploy/app --replicas=5</pre>
+        </div>
+
+        <h2 style="margin-top:44px">Что чаще всего ломается</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">🖼️</div><h3>ImagePullBackOff</h3><p>Неверное имя образа / нет доступа к registry.</p></div>
+          <div class="feature-card"><div class="feature-ico">🔌</div><h3>CrashLoopBackOff</h3><p>Контейнер падает при старте. Смотрите <code>logs --previous</code>.</p></div>
+          <div class="feature-card"><div class="feature-ico">⏳</div><h3>Pending</h3><p>Не хватает ресурсов на нодах.</p></div>
+          <div class="feature-card"><div class="feature-ico">🚫</div><h3>OOMKilled</h3><p>Превышен memory limit.</p></div>
+        </div>
+
+        <div class="lesson-footer">
+          <div class="lesson-footer-progress"></div>
+          <button class="mark-read-btn" data-lecture="07" type="button">Отметить как прочитанную</button>
+          <div style="display:flex;gap:8px;margin-left:auto">
+            <a class="btn btn-ghost mini-btn" href="lecture-06.html">← 06</a>
+            <a class="btn btn-ghost mini-btn" href="lecture-08.html">08 · Мониторинг →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">DevOps Course</b></p><p style="margin-top:6px">Интерактивный курс по DevOps.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 05 · Docker и контейнеры · DevOps Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span class="brand-text"><b>DEVOPS COURSE</b><span>Лекция 05</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="course.html">Программа</a>
+      <a class="nav-cta" href="lecture-06.html">Лекция 06 →</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← К программе</a>
+        <span class="eyebrow">Лекция 05 · 60 мин</span>
+        <h1>Docker и <span class="grad-text">контейнеры</span></h1>
+        <p class="lead">Образы, контейнеры, слои, Dockerfile, тома и сети. Почему контейнер — не виртуалка, и как собрать боевой образ собственными руками.</p>
+        <div class="lecture-progress"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+
+        <div class="materials">
+          <div class="material-card material-video">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/n9uCglVskmk"
+                title="Лекция 05 · Docker и контейнеры"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-presentation"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <div class="material-caption">
+              <span><b>Что посмотреть:</b> Docker за 15 минут</span>
+              <span class="mono" style="color:var(--dim)">video-05 · ~15 мин</span>
+            </div>
+          </div>
+          <div class="material-card material-txt">
+            <div class="material-icon">📄</div>
+            <h3>Конспект лекции</h3>
+            <p>Образ vs контейнер, слои и кэш, Dockerfile-инструкции, volumes, сети и best practices.</p>
+            <div class="material-meta"><span>.txt</span><span>6 КБ</span><span>7 разделов</span></div>
+            <a class="btn btn-ghost" href="lecture-05-notes.txt" download="lecture-05-notes.txt">📥 Скачать конспект</a>
+          </div>
+        </div>
+
+        <h2>Зачем нужен Docker</h2>
+        <p class="lead" style="margin:12px 0 14px">Проблема «у меня работает, у тебя нет» решается упаковкой приложения вместе со всеми зависимостями в неизменяемый образ.</p>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">📦</div><h3>Портируемость</h3><p>Локально = CI = прод. Один образ, три среды.</p></div>
+          <div class="feature-card"><div class="feature-ico">⚡</div><h3>Скорость</h3><p>Стартует за секунды, не за минуты.</p></div>
+          <div class="feature-card"><div class="feature-ico">🧩</div><h3>Изоляция</h3><p>Общее ядро Linux, но namespace и cgroups.</p></div>
+        </div>
+
+        <h2 style="margin-top:52px">Практика: соберём образ по шагам</h2>
+        <p class="lead" style="margin:12px 0 14px">Каждая инструкция Dockerfile создаёт слой. Нажмите «Собрать образ».</p>
+
+        <div class="docker-builder">
+          <div class="dockerfile">
+<span class="cmt"># Dockerfile</span>
+<span class="kw">FROM</span> <span class="str">ubuntu:22.04</span>
+<span class="kw">RUN</span>  apt-get update
+<span class="kw">COPY</span> ./app /app
+<span class="kw">WORKDIR</span> /app
+<span class="kw">RUN</span>  npm install
+<span class="kw">EXPOSE</span> 3000
+<span class="kw">CMD</span>  ["node", "index.js"]
+          </div>
+          <div>
+            <div class="layer-list" id="dockerLayers"></div>
+            <div style="display:flex;gap:10px;margin-top:14px">
+              <button class="btn btn-primary mini-btn" id="dockerBuild" type="button">🔨 Собрать образ</button>
+              <button class="btn btn-ghost mini-btn" id="dockerReset" type="button">↺ Сбросить</button>
+            </div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:52px">Базовые команды Docker</h2>
+        <div class="terminal" style="margin:18px 0">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>docker.sh</span></div>
+          <pre style="padding:16px;font-family:var(--mono);font-size:.8rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0">docker build -t app:1.0 .
+docker run -p 3000:3000 app:1.0
+docker ps -a
+docker logs <id>
+docker exec -it <id> sh
+docker stop <id> && docker rm <id></pre>
+        </div>
+
+        <h2 style="margin-top:44px">Volumes — данные, которые живут дольше контейнера</h2>
+        <div class="terminal">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>volumes.sh</span></div>
+          <pre style="padding:16px;font-family:var(--mono);font-size:.8rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0">docker volume create pgdata
+docker run -v pgdata:/var/lib/postgresql/data postgres:16
+docker run -v $(pwd):/app -p 3000:3000 node:20</pre>
+        </div>
+
+        <h2 style="margin-top:44px">Best practices Dockerfile</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">🥇</div><h3>Multi-stage</h3><p>Отдельная стадия сборки и рантайма.</p></div>
+          <div class="feature-card"><div class="feature-ico">📉</div><h3>Alpine</h3><p>Минимальные базовые образы = меньше CVE.</p></div>
+          <div class="feature-card"><div class="feature-ico">📌</div><h3>Пиннинг</h3><p><code>node:20.11.1-alpine</code>, не <code>latest</code>.</p></div>
+          <div class="feature-card"><div class="feature-ico">🚫</div><h3>Не root</h3><p><code>USER node</code> в конце Dockerfile.</p></div>
+          <div class="feature-card"><div class="feature-ico">🧹</div><h3>Чистка</h3><p><code>rm -rf /var/lib/apt/lists/*</code>.</p></div>
+          <div class="feature-card"><div class="feature-ico">🔐</div><h3>Секреты</h3><p>Не копировать .env в образ.</p></div>
+        </div>
+
+        <div class="lesson-footer">
+          <div class="lesson-footer-progress"></div>
+          <button class="mark-read-btn" data-lecture="05" type="button">Отметить как прочитанную</button>
+          <div style="display:flex;gap:8px;margin-left:auto">
+            <a class="btn btn-ghost mini-btn" href="lecture-04.html">← 04</a>
+            <a class="btn btn-ghost mini-btn" href="lecture-06.html">06 · CI/CD →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">DevOps Course</b></p><p style="margin-top:6px">Интерактивный курс по DevOps.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

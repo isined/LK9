@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 04 · Сети и протоколы · DevOps Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span class="brand-text"><b>DEVOPS COURSE</b><span>Лекция 04</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="course.html">Программа</a>
+      <a class="nav-cta" href="lecture-05.html">Лекция 05 →</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← К программе</a>
+        <span class="eyebrow">Лекция 04 · 55 мин</span>
+        <h1>Сети и <span class="grad-text">протоколы</span></h1>
+        <p class="lead">HTTP, DNS, TCP/IP, порты и статус-коды. Разберём, что происходит между запросом и ответом, и соберём живой сетевой запрос по шагам.</p>
+        <div class="lecture-progress"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+
+        <div class="materials">
+          <div class="material-card material-video">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/i16XviL8YMY"
+                title="Лекция 04 · Сети и протоколы"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-presentation"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <div class="material-caption">
+              <span><b>Что посмотреть:</b> как устроен интернет и HTTP</span>
+              <span class="mono" style="color:var(--dim)">video-04 · ~14 мин</span>
+            </div>
+          </div>
+          <div class="material-card material-txt">
+            <div class="material-icon">📄</div>
+            <h3>Конспект лекции</h3>
+            <p>Модель OSI/TCP-IP, DNS-резолвинг, структура HTTP-запроса, статус-коды и работа портов.</p>
+            <div class="material-meta"><span>.txt</span><span>5 КБ</span><span>6 разделов</span></div>
+            <a class="btn btn-ghost" href="lecture-04-notes.txt" download="lecture-04-notes.txt">📥 Скачать конспект</a>
+          </div>
+        </div>
+
+        <h2>Модель TCP/IP — четыре уровня</h2>
+        <p class="lead" style="margin:12px 0 14px">Вместо семи уровней OSI на практике удобнее держать в голове четыре уровня TCP/IP.</p>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">🖥️</div><h3>Application</h3><p>HTTP, DNS, SSH, SMTP. То, с чем работает разработчик.</p></div>
+          <div class="feature-card"><div class="feature-ico">🔌</div><h3>Transport</h3><p>TCP и UDP. Порты, надёжность, порядок пакетов.</p></div>
+          <div class="feature-card"><div class="feature-ico">🌐</div><h3>Internet</h3><p>IP-адреса и маршрутизация. IPv4 и IPv6.</p></div>
+          <div class="feature-card"><div class="feature-ico">📡</div><h3>Link</h3><p>Ethernet, Wi-Fi. Передача битов по среде.</p></div>
+        </div>
+
+        <h2 style="margin-top:52px">Что происходит, когда вы открываете сайт</h2>
+        <p class="lead" style="margin:12px 0 14px">DNS → TCP-хендшейк → HTTP-запрос → ответ → рендер. Запустите симуляцию.</p>
+
+        <div class="net-sim">
+          <div class="net-node">
+            <h4>🖥️ Клиент</h4>
+            <small>Ваш браузер</small>
+            <div class="net-input-wrap">
+              <input id="netUrl" type="text" value="api.devops-lab.io" aria-label="URL">
+              <button id="netGo" type="button">→</button>
+            </div>
+          </div>
+          <div class="net-wire"><div class="net-packet" id="netPacket"></div></div>
+          <div class="net-node server">
+            <h4>🖧 Сервер</h4>
+            <small>nginx + приложение</small>
+            <pre id="netServerStatus" style="font-family:var(--mono);font-size:.78rem;color:var(--dim);white-space:pre-wrap;margin:0">Ожидание...</pre>
+          </div>
+        </div>
+        <div class="net-log" id="netLog"></div>
+
+        <h2 style="margin-top:52px">DNS: телефонная книга интернета</h2>
+        <div class="terminal">
+          <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span>dig.sh</span></div>
+          <pre style="padding:16px;font-family:var(--mono);font-size:.8rem;line-height:1.7;color:#d4c9f0;overflow:auto;margin:0">dig api.devops-lab.io +short
+nslookup 8.8.8.8
+cat /etc/resolv.conf</pre>
+        </div>
+
+        <h2 style="margin-top:44px">HTTP-методы и статус-коды</h2>
+        <div class="info-block" style="margin-top:14px;font-family:var(--mono);font-size:.86rem">
+          <span style="color:var(--green)">2xx</span> — успех (200 OK, 201 Created)<br>
+          <span style="color:var(--orange)">3xx</span> — редирект (301 Moved, 302 Found)<br>
+          <span style="color:var(--orange)">4xx</span> — ошибка клиента (401, 403, 404, 429)<br>
+          <span style="color:var(--red)">5xx</span> — ошибка сервера (500, 502, 503)
+        </div>
+
+        <h2 style="margin-top:44px">Порты, которые надо знать</h2>
+        <div class="features-grid" style="margin-top:16px">
+          <div class="feature-card"><div class="feature-ico">🚪</div><h3>22 · SSH</h3><p>Удалённое подключение к серверу.</p></div>
+          <div class="feature-card"><div class="feature-ico">🚪</div><h3>80 / 443</h3><p>HTTP и HTTPS. Веб-трафик.</p></div>
+          <div class="feature-card"><div class="feature-ico">🚪</div><h3>5432 · PostgreSQL</h3><p>База данных.</p></div>
+          <div class="feature-card"><div class="feature-ico">🚪</div><h3>6379 · Redis</h3><p>Кэш и брокер задач.</p></div>
+          <div class="feature-card"><div class="feature-ico">🚪</div><h3>3000 · dev</h3><p>Типичный порт фронтенда.</p></div>
+          <div class="feature-card"><div class="feature-ico">🚪</div><h3>9090 · Prometheus</h3><p>Метрики и мониторинг.</p></div>
+        </div>
+
+        <div class="lesson-footer">
+          <div class="lesson-footer-progress"></div>
+          <button class="mark-read-btn" data-lecture="04" type="button">Отметить как прочитанную</button>
+          <div style="display:flex;gap:8px;margin-left:auto">
+            <a class="btn btn-ghost mini-btn" href="lecture-03.html">← 03</a>
+            <a class="btn btn-ghost mini-btn" href="lecture-05.html">05 · Docker →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">DevOps Course</b></p><p style="margin-top:6px">Интерактивный курс по DevOps.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
